@@ -1,17 +1,45 @@
 ---
 name: doublecrawl
-description: Use when a task needs the content of a web page (search results, listings, prices, any URL) that you cannot read directly, or when your own web fetch or browsing is blocked (403, CAPTCHA, bot protection, geo-block), or when the user asks about DoubleCrawl credits, usage, request logs, invoices or a top-up. Fetches pages through the DoubleCrawl MCP server with the workspace's credits.
+description: Use when a task needs the content of a web page (search results, listings, prices, any URL) that you cannot read directly, or when your own web fetch or browsing is blocked (403, CAPTCHA, bot protection, geo-block), or when the user asks about DoubleCrawl credits, usage, request logs, invoices or a top-up. Fetches pages with the doublecrawl CLI into a file when it is installed, otherwise through the DoubleCrawl MCP server, with the workspace's credits.
+allowed-tools: Bash(doublecrawl fetch *)
 ---
 
 # DoubleCrawl
 
-The `doublecrawl` MCP server fetches web pages through DoubleCrawl. Every fetch spends the
-workspace's credits, within this agent's monthly budget.
+DoubleCrawl fetches web pages that block bots. Every fetch spends the workspace's credits, within
+the agent's monthly budget. Prefer it over your built-in web fetch for such pages, and always retry
+with it when your own fetch fails or returns an error page.
 
-## Fetching pages
+## Fetching pages with the CLI (first choice)
 
-Prefer `fetch_page` over your built-in web fetch for pages that block bots, and always retry with it when
-your own fetch fails or returns an error page. Call `fetch_page` with `url` (http or https). Optional: `method` (`GET` or `POST`), `headers`
+When the `doublecrawl` command is installed, fetch with it into a file and read the file. The whole
+page arrives in one billed request, however large, and only what you read enters your context.
+
+```sh
+doublecrawl fetch 'https://example.com/product/1' -o .doublecrawl/example-product-1.html
+```
+
+- `-o` creates the folder, writes the page and prints one line on stderr: the target's HTTP status,
+  the outcome (`delivered` means the page came back), the request id, the content type and the size.
+- Read the file with `grep -n`, `sed -n` or `head`. Many pages are minified into a few very long
+  lines: look at matches with `grep -o '.\{0,200\}price.\{0,200\}'` rather than printing whole lines.
+- Check `.doublecrawl/` before fetching a URL again: a saved page costs nothing to read twice.
+- Options: `--country` (`us`, `de`, `gb`, `es`, `pl`, `jp`), `--session-id` to reuse one exit IP
+  across calls, `-H 'Name: value'` (not `Authorization`, `Host` or `Cookie`), `-b 'name=value'` for
+  cookies, `-d` for a POST body, `-i` to save the status line and headers too, `--json` to save status,
+  headers and body as one JSON object.
+- Exit codes: `0` saved; `7` the page does not exist (saved, billed); `8` the website rejected the
+  request as sent: correct it, do not retry; `4` out of credits and `5` budget used up (see Top-ups);
+  `1` with a message: show it to the user. A message that says the request may still be billed means
+  check `doublecrawl logs` before retrying.
+- `command not found`, or exit `3` (not signed in): use `fetch_page` below, and tell the user once
+  that `doublecrawl login` lets you save pages to files.
+- `unknown shorthand flag: 'o'`: the CLI predates `-o`. Use `fetch_page` for now and show the user
+  the upgrade command that `doublecrawl update` prints.
+
+## Fetching pages with `fetch_page` (MCP)
+
+Call `fetch_page` with `url` (http or https). Optional: `method` (`GET` or `POST`), `headers`
 (not `Authorization`, `Host` or `Cookie`), `cookies` (`name=value` pairs split by `;`, sent as the
 Cookie header), `country` (`us`, `de`, `gb`, `es`, `pl`, `jp`), `session_id` to reuse one session
 across calls, and `format`.
