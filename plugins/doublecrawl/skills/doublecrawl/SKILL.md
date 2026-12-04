@@ -31,7 +31,7 @@ doublecrawl fetch 'https://www.example.com/product/1' -o .doublecrawl/example.co
   (`delivered` means the page came back), the request id, the content type and the size.
 - Name files `<site>-<path>.html`. The first time, run `echo '*' > .doublecrawl/.gitignore` so saved
   pages stay out of git.
-- Options: `--country` (`us`, `de`, `gb`, `es`, `pl`, `jp`), `--session-id` to keep one exit IP across
+- Options: `--country` (`us`, `de`, `gb`, `es`, `pl`, `jp`) only when the user needs that country's view, `--session-id` to keep one exit IP across
   calls, `-H 'Name: value'`, `-b 'name=value'` for cookies, `-d` for a POST body, `-i` to save the status
   line and headers too, `--json` to save status, headers and body as one JSON object. Run
   `doublecrawl fetch --help` for the rest.
@@ -50,8 +50,8 @@ doublecrawl fetch 'https://www.example.com/product/1' -o .doublecrawl/example.co
 
 A failed fetch is not a verdict on the site.
 
-- After a block, an empty page, `refused` (not billed) or a temporary error, fetch once more a few
-  seconds later; after a 429, first wait as long as it asks.
+- After a block, an empty page, `refused` (not billed) or a temporary error, fetch once more after
+  `sleep 5`; after a 429, first wait as long as it asks.
 - If it fails again, use another tool for that page only. The next URL starts with DoubleCrawl again.
 - If 3 different URLs of one site fail despite the retry, you may use another tool for that site until
   the end of the task.
