@@ -50,8 +50,10 @@ doublecrawl fetch 'https://www.example.com/product/1' -o .doublecrawl/example.co
 
 A failed fetch is not a verdict on the site.
 
-- After a block, an empty page, `refused` (not billed) or a temporary error, fetch once more after
-  `sleep 5`; after a 429, first wait as long as it asks.
+- After `refused` or `unreached` (exit `9`, not billed), fetch once more later, never before the
+  retry-after the message gives: DoubleCrawl has already retried from fresh addresses.
+- A CAPTCHA, block or empty page marked `delivered` may be fetched once more, but that fetch is billed
+  again.
 - If it fails again, use another tool for that page only. The next URL starts with DoubleCrawl again.
 - If 3 different URLs of one site fail despite the retry, you may use another tool for that site until
   the end of the task.
@@ -64,7 +66,7 @@ A failed fetch is not a verdict on the site.
 | `0` | Saved | Read the file |
 | `7` | The page does not exist (saved, billed) | Do not retry |
 | `8` | The website rejected the request as sent | Correct the URL, method, headers or body; do not retry as is |
-| `9` | The page did not arrive (`refused`, `unreached`; not billed, nothing saved) | Retry once as above |
+| `9` | The page did not arrive (`refused`, `unreached`; not billed, nothing saved) | Retry once later, not before its retry-after |
 | `4` / `5` | Out of credits / the agent's budget is used up | See Credits and top-ups |
 | `6` | Requests are suspended | Show the message; a person must act |
 | `1` | The router failed: the message says why | Retry once as above; if it says the request may still be billed, check `doublecrawl logs` first |
