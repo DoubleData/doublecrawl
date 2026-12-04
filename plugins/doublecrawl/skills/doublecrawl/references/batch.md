@@ -1,0 +1,23 @@
+# Many pages with the CLI
+
+Run at most 5 fetches at once (the Free plan's limit); on a paid plan up to 20. The script saves each
+page, logs one summary line per page, lists failures, skips pages already saved and stops at once when
+credits or the budget run out (exit `4` or `5`; `255` makes `xargs` stop):
+
+```sh
+mkdir -p .doublecrawl/batch && echo '*' > .doublecrawl/.gitignore
+xargs -P 5 -n 1 sh -c '
+  f=".doublecrawl/batch/$(printf %s "$1" | shasum | cut -c1-12).html"
+  [ -s "$f" ] && exit 0
+  doublecrawl fetch "$1" -o "$f" 2>>.doublecrawl/batch/log.txt && { printf "%s\t%s\n" "$f" "$1" >>.doublecrawl/batch/index.tsv; exit 0; }
+  c=$?; [ $c = 4 ] || [ $c = 5 ] && exit 255
+  [ $c = 7 ] || echo "$1" >>.doublecrawl/batch/failed.txt' _ < urls.txt
+```
+
+- `index.tsv` maps files to URLs; `log.txt` holds each page's status, outcome and size.
+- Second pass: after a minute, move `failed.txt` aside and run the same command over it once. Many
+  pages arrive on the second try, and saved pages are skipped, so a rerun costs only what is missing.
+- Pages still failing after the second pass follow the rules in "When a fetch fails" in SKILL.md.
+- Not signed in: ask the user to install the CLI (`brew install doubledata/tap/doublecrawl`, or
+  `curl -fsSL https://github.com/doubledata/doublecrawl-cli/releases/latest/download/install.sh | sh`)
+  and run `doublecrawl login` once, or set `DOUBLECRAWL_API_KEY` to a key from the console's Keys page.
