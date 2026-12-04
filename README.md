@@ -19,7 +19,10 @@ choose the workspace and the agent's monthly budget.
   `get_usage`, `list_requests`, `list_invoices`, `request_top_up` and `get_top_up_status`.
 - `/doublecrawl:balance`: credits left and the next expiring lot.
 - `/doublecrawl:topup <credits> [reason]`: asks a person in the workspace to approve a top-up.
-- Skill `doublecrawl`: when and how to fetch pages, budgets and top-ups, what errors mean.
+- Skill `doublecrawl`: when and how to fetch pages, budgets and top-ups, what errors mean. When the
+  [`doublecrawl` CLI](https://github.com/DoubleData/doublecrawl-cli) is installed and signed in, the skill
+  fetches with `doublecrawl fetch <url> -o .doublecrawl/<name>.html` and reads the file, so a large page
+  is one billed request; otherwise it uses `fetch_page`.
 
 ## Local development
 
