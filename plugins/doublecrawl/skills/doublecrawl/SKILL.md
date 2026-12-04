@@ -64,6 +64,7 @@ A failed fetch is not a verdict on the site.
 | `0` | Saved | Read the file |
 | `7` | The page does not exist (saved, billed) | Do not retry |
 | `8` | The website rejected the request as sent | Correct the URL, method, headers or body; do not retry as is |
+| `9` | The page did not arrive (`refused`, `unreached`; not billed, nothing saved) | Retry once as above |
 | `4` / `5` | Out of credits / the agent's budget is used up | See Credits and top-ups |
 | `6` | Requests are suspended | Show the message; a person must act |
 | `1` | The router failed: the message says why | Retry once as above; if it says the request may still be billed, check `doublecrawl logs` first |
