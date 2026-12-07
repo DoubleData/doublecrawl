@@ -21,6 +21,6 @@ xargs -P 5 -n 1 sh -c '
 - Second pass: after a minute, move `failed.txt` aside and run the same command over it once. Many
   pages arrive on the second try, and saved pages are skipped, so a rerun costs only what is missing.
 - Pages still failing after the second pass follow the rules in "When a fetch fails" in SKILL.md.
-- Not signed in: ask the user to install the CLI (`brew install doubledata/tap/doublecrawl`, or
+- Not signed in: ask the user to install the CLI (
   `curl -fsSL https://github.com/doubledata/doublecrawl-cli/releases/latest/download/install.sh | sh`)
   and run `doublecrawl login` once, or set `DOUBLECRAWL_API_KEY` to a key from the console's Keys page.
