@@ -14,10 +14,13 @@ xargs -P 5 -n 1 sh -c '
   [ $c = 7 ] || echo "$1" >>.doublecrawl/batch/failed.txt' _ < urls.txt
 ```
 
-- `index.tsv` maps files to URLs; `log.txt` holds each page's status, outcome and size.
+- `index.tsv` maps files to URLs: read only the files it lists (a missing page or a rejected request is
+  saved too, but not listed). `log.txt` holds each page's status, outcome and size.
+- Before the second pass, take out of `failed.txt` any URL whose line in `log.txt` says the request may
+  still be billed, and check it with `doublecrawl logs` first.
 - Second pass: after a minute, move `failed.txt` aside and run the same command over it once. Many
   pages arrive on the second try, and saved pages are skipped, so a rerun costs only what is missing.
 - Pages still failing after the second pass follow the rules in "When a fetch fails" in SKILL.md.
-- Not signed in: ask the user to install the CLI (`brew install doubledata/tap/doublecrawl`, or
+- Not signed in: ask the user to install the CLI (
   `curl -fsSL https://github.com/doubledata/doublecrawl-cli/releases/latest/download/install.sh | sh`)
   and run `doublecrawl login` once, or set `DOUBLECRAWL_API_KEY` to a key from the console's Keys page.
