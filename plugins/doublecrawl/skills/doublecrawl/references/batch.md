@@ -1,16 +1,21 @@
 # Many pages with the CLI
 
-Run at most 5 fetches at once (the Free plan's limit); on a paid plan up to 20. The script saves each
-page, logs one summary line per page, lists failures, skips pages already saved and stops at once when
-credits or the budget run out (exit `4` or `5`; `255` makes `xargs` stop):
+Run at most 2 fetches at once (the Free plan's limit). A paid plan allows more (Start 5, Growth 25,
+Business 50, Scale 100): `doublecrawl keys list` prints the workspace's limit on its last line, so set
+`-P` to it. Over the limit a fetch exits `10` (not billed); the script waits a second and tries once
+more. It saves each page, logs one summary line per page, lists failures, skips pages already saved and
+stops at once when credits or the budget run out (exit `4` or `5`; `255` makes `xargs` stop):
 
 ```sh
 mkdir -p .doublecrawl/batch && echo '*' > .doublecrawl/.gitignore
-xargs -P 5 -n 1 sh -c '
+xargs -P 2 -n 1 sh -c '
   f=".doublecrawl/batch/$(printf %s "$1" | shasum | cut -c1-12).html"
   [ -s "$f" ] && exit 0
-  doublecrawl fetch "$1" -o "$f" 2>>.doublecrawl/batch/log.txt && { printf "%s\t%s\n" "$f" "$1" >>.doublecrawl/batch/index.tsv; exit 0; }
-  c=$?; [ $c = 4 ] || [ $c = 5 ] && exit 255
+  for t in 1 2; do
+    doublecrawl fetch "$1" -o "$f" 2>>.doublecrawl/batch/log.txt && { printf "%s\t%s\n" "$f" "$1" >>.doublecrawl/batch/index.tsv; exit 0; }
+    c=$?; [ $c = 10 ] || break; sleep 1
+  done
+  [ $c = 4 ] || [ $c = 5 ] && exit 255
   [ $c = 7 ] || echo "$1" >>.doublecrawl/batch/failed.txt' _ < urls.txt
 ```
 

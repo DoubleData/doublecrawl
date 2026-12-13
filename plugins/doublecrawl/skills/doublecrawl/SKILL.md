@@ -69,6 +69,7 @@ A failed fetch is not a verdict on the site.
 | `9` | The page did not arrive (`refused`, `unreached`; not billed, nothing saved) | Retry once later, not before its retry-after |
 | `4` / `5` | Out of credits / the agent's budget is used up | See Credits and top-ups |
 | `6` | Requests are suspended | Show the message; a person must act |
+| `10` | Too many requests at once for the workspace or key (not billed, nothing saved) | Run fewer at once (`doublecrawl keys list` shows the limit); retry after its retry-after |
 | `1` | The router failed: the message says why | Retry once as above; if it says the request may still be billed, check `doublecrawl logs` first |
 
 ## Many pages (more than about 20 URLs)
