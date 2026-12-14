@@ -16,11 +16,14 @@ xargs -P 2 -n 1 sh -c '
     c=$?; [ $c = 10 ] || break; sleep 1
   done
   [ $c = 4 ] || [ $c = 5 ] && exit 255
+  [ $c = 11 ] && { echo "$1" >>.doublecrawl/batch/restricted.txt; exit 0; }
   [ $c = 7 ] || echo "$1" >>.doublecrawl/batch/failed.txt' _ < urls.txt
 ```
 
 - `index.tsv` maps files to URLs: read only the files it lists (a missing page or a rejected request is
   saved too, but not listed). `log.txt` holds each page's status, outcome and size.
+- `restricted.txt` lists URLs on the DoubleCrawl restricted list (government sites, exit `11`): not
+  fetched, not billed, not retried by the second pass. Tell the user which ones.
 - Before the second pass, take out of `failed.txt` any URL whose line in `log.txt` says the request may
   still be billed, and check it with `doublecrawl logs` first.
 - Second pass: after a minute, move `failed.txt` aside and run the same command over it once. Many
