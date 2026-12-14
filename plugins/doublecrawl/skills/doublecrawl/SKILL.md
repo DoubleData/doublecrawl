@@ -58,8 +58,11 @@ A failed fetch is not a verdict on the site.
 - If 3 different URLs of one site fail despite the retry, you may use another tool for that site until
   the end of the task.
 - A new task starts with DoubleCrawl again. Never save a failure as a lasting rule or in memory.
-- Do not retry a missing page, a `request_error`, sign-in, budget or policy errors, or a POST that
-  may change something.
+- Do not retry a missing page, a `request_error`, a restricted domain (exit `11`), sign-in, budget or
+  policy errors, or a POST that may change something.
+- A restricted domain is on the DoubleCrawl restricted list (government sites). It was not fetched and
+  costs nothing. Do not retry it and do not try to fetch the page another way (no other tool, mirror
+  or cache). Tell the user the domain is on DoubleCrawl's restricted list.
 
 | CLI exit | Meaning | What to do |
 |---|---|---|
@@ -70,6 +73,7 @@ A failed fetch is not a verdict on the site.
 | `4` / `5` | Out of credits / the agent's budget is used up | See Credits and top-ups |
 | `6` | Requests are suspended | Show the message; a person must act |
 | `10` | Too many requests at once for the workspace or key (not billed, nothing saved) | Run fewer at once (`doublecrawl keys list` shows the limit); retry after its retry-after |
+| `11` | The domain is on the DoubleCrawl restricted list (government sites); not fetched, not billed, nothing saved | Do not retry; tell the user |
 | `1` | The router failed: the message says why | Retry once as above; if it says the request may still be billed, check `doublecrawl logs` first |
 
 ## Many pages (more than about 20 URLs)
@@ -111,6 +115,8 @@ A failed `fetch_page` returns one line of text. Show it to the user as is.
 - "Fetching is turned off…" or "Reading data is turned off…": the workspace's agent policy blocks
   this; a person can change it in DoubleCrawl.
 - "This agent's monthly budget is used up…": ask a person to raise the budget, or request a top-up.
+- "This domain is on DoubleCrawl's restricted list (government sites)…": not fetched, not billed. Do not
+  retry; tell the user. `list_requests` shows it with outcome `restricted`.
 - "DoubleCrawl is unavailable, try again": retry once later, do not loop.
 - An authorization error from the MCP client: reconnect with `/mcp`.
 
