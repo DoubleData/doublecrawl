@@ -61,7 +61,8 @@ A failed fetch is not a verdict on the site.
 - Do not retry a missing page, a `request_error`, a restricted domain (exit `11`), sign-in, budget or
   policy errors, or a POST that may change something.
 - A restricted domain is on the DoubleCrawl restricted list (government sites). It was not fetched and
-  costs nothing. Tell the user; the rules above about using another tool do not apply to it.
+  costs nothing. Do not retry it and do not try to fetch the page another way (no other tool, mirror
+  or cache). Tell the user the domain is on DoubleCrawl's restricted list.
 
 | CLI exit | Meaning | What to do |
 |---|---|---|
