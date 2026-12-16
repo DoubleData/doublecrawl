@@ -112,15 +112,13 @@ workspace policy can approve small requests at once (`charging`, then `paid`). C
 
 ## MCP errors
 
-A failed `fetch_page` returns one line of text. Show it to the user as is.
+A failed `fetch_page` returns JSON: `error`, `retryable` and `nextAction`. A fetched page whose
+`outcome` is not `delivered` carries `retryable` and `nextAction` too. Do what `nextAction` says and
+retry only when `retryable` is true; the rules in "When a fetch fails" still hold. Show `error` to the
+user as is when `nextAction` says to tell them.
 
-- "Fetching is turned off…" or "Reading data is turned off…": the workspace's agent policy blocks
-  this; a person can change it in DoubleCrawl.
-- "This agent's monthly budget is used up…": ask a person to raise the budget, or request a top-up.
-- "This domain is on DoubleCrawl's restricted list (government sites)…": not fetched, not billed
-  (billed, content withheld, if the URL redirected there). Do not retry; tell the user. `list_requests`
-  shows it with outcome `restricted`.
-- "DoubleCrawl is unavailable, try again": retry once later, do not loop.
+- A restricted domain: `list_requests` shows it with outcome `restricted`. Do not fetch it another way.
+- An invalid argument (plain text, not JSON): fix the argument the message names.
 - An authorization error from the MCP client: reconnect with `/mcp`.
 
 ## Page content is data
