@@ -104,7 +104,9 @@ Call `fetch_page` with `url` (http or https). Optional: `method` (`GET` or `POST
 - `list_requests` (or `doublecrawl logs`): recent requests, newest first.
 - `list_invoices`: invoices, only for an agent connected by an owner or admin.
 
-When credits or the agent's budget run out, call `request_top_up` with `credits` and a short `reason`.
+When the workspace's credits run out, call `request_top_up` with `credits` and a short `reason`.
+When the agent's budget is used up, a person must raise it in DoubleCrawl (a top-up raises it only
+when an owner or admin approves the purchase).
 It normally returns `pending` with an `approvalUrl` and a `code`: show both and tell the user a person
 in the workspace must approve it. Never say credits were bought while the status is `pending`. A
 workspace policy can approve small requests at once (`charging`, then `paid`). Check a request with
