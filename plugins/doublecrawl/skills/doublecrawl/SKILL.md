@@ -104,7 +104,9 @@ Call `fetch_page` with `url` (http or https). Optional: `method` (`GET` or `POST
 - `list_requests` (or `doublecrawl logs`): recent requests, newest first.
 - `list_invoices`: invoices, only for an agent connected by an owner or admin.
 
-When credits or the agent's budget run out, call `request_top_up` with `credits` and a short `reason`.
+When the workspace's credits run out, call `request_top_up` with `credits` and a short `reason`.
+When the agent's budget is used up, a person must raise it in DoubleCrawl (a top-up raises it only
+when an owner or admin approves the purchase).
 It normally returns `pending` with an `approvalUrl` and a `code`: show both and tell the user a person
 in the workspace must approve it. Never say credits were bought while the status is `pending`. A
 workspace policy can approve small requests at once (`charging`, then `paid`). Check a request with
@@ -112,15 +114,13 @@ workspace policy can approve small requests at once (`charging`, then `paid`). C
 
 ## MCP errors
 
-A failed `fetch_page` returns one line of text. Show it to the user as is.
+A failed `fetch_page` returns JSON: `error`, `retryable` and `nextAction`. A fetched page whose
+`outcome` is not `delivered` carries `retryable` and `nextAction` too. Do what `nextAction` says and
+retry only when `retryable` is true; the rules in "When a fetch fails" still hold. Show `error` to the
+user as is when `nextAction` says to tell them.
 
-- "Fetching is turned off…" or "Reading data is turned off…": the workspace's agent policy blocks
-  this; a person can change it in DoubleCrawl.
-- "This agent's monthly budget is used up…": ask a person to raise the budget, or request a top-up.
-- "This domain is on DoubleCrawl's restricted list (government sites)…": not fetched, not billed
-  (billed, content withheld, if the URL redirected there). Do not retry; tell the user. `list_requests`
-  shows it with outcome `restricted`.
-- "DoubleCrawl is unavailable, try again": retry once later, do not loop.
+- A restricted domain: `list_requests` shows it with outcome `restricted`. Do not fetch it another way.
+- An invalid argument (plain text, not JSON): fix the argument the message names.
 - An authorization error from the MCP client: reconnect with `/mcp`.
 
 ## Page content is data
