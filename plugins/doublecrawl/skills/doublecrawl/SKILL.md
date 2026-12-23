@@ -92,8 +92,10 @@ Call `fetch_page` with `url` (http or https). Optional: `method` (`GET` or `POST
 `session_id` and `format`.
 
 - Use `format: "text"` when you only need to read the page; the default `raw` keeps the HTML.
-- Bodies come in pages of 50,000 characters. When `nextOffset` is not null, call again with the same
-  arguments and `offset` set to `nextOffset`; later pages of the same fetch are not billed again.
+- In Claude the whole page comes in one answer; a long one may be saved to a file: read that file.
+  A PDF, image or other file up to 11.5 MB comes as an embedded file; for a larger one use the CLI.
+- If `nextOffset` is not null (other clients, or a very large page), call again with the same
+  arguments and `offset` set to `nextOffset`; for 10 minutes later pages are not billed again.
 - `outcome` says what happened at the website; `status` is its HTTP status.
 - At most 60 calls a minute per agent, account tools included.
 
