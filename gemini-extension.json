@@ -1,0 +1,10 @@
+{
+  "name": "doublecrawl",
+  "version": "0.3.0",
+  "description": "Fetch public web pages by URL as Markdown or HTML, including pages a plain fetch cannot open, and check DoubleCrawl credits and usage.",
+  "mcpServers": {
+    "doublecrawl": {
+      "httpUrl": "https://mcp.doublecrawl.com/mcp"
+    }
+  }
+}

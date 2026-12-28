@@ -1,11 +1,15 @@
 {
   "name": "doublecrawl",
-  "owner": { "name": "DoubleData" },
+  "description": "DoubleCrawl: read public web pages by URL from your AI agent",
+  "owner": {
+    "name": "DoubleData",
+    "email": "contact@doublecrawl.com"
+  },
   "plugins": [
     {
       "name": "doublecrawl",
       "source": "./plugins/doublecrawl",
-      "description": "Fetch web pages through DoubleCrawl from Claude Code"
+      "description": "Fetch public web pages by URL as Markdown or HTML, including pages a plain fetch cannot open, and check DoubleCrawl credits and usage."
     }
   ]
 }

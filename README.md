@@ -1,34 +1,39 @@
-# DoubleCrawl for Claude Code
+# DoubleCrawl plugins
 
-A Claude Code plugin marketplace with one plugin, `doublecrawl`: fetch web pages through
-[DoubleCrawl](https://doublecrawl.com) from Claude Code with your workspace's credits.
+[DoubleCrawl](https://doublecrawl.com) for AI agents: read public web pages by URL, including pages a plain fetch
+can't open. One repository, one plugin ([what it does](plugins/doublecrawl/README.md)), three packages.
 
 ## Install
+
+**Claude Code**
 
 ```
 /plugin marketplace add doubledata/doublecrawl
 /plugin install doublecrawl@doublecrawl
 ```
 
-Then run `/mcp`, pick `doublecrawl` and authenticate: DoubleCrawl opens in the browser, where you
-choose the workspace and the agent's monthly budget.
+Then run `/mcp`, pick `doublecrawl` and sign in: DoubleCrawl opens in the browser, where you choose the workspace and
+the agent's monthly budget.
 
-## What it adds
-
-- MCP server `doublecrawl` (`https://mcp.doublecrawl.com/mcp`) with `fetch_page`, `get_balance`,
-  `get_usage`, `list_requests`, `list_invoices`, `request_top_up` and `get_top_up_status`.
-- `/doublecrawl:balance`: credits left and the next expiring lot.
-- `/doublecrawl:topup <credits> [reason]`: asks a person in the workspace to approve a top-up.
-- Skill `doublecrawl`: when and how to fetch pages, budgets and top-ups, what errors mean. When the
-  [`doublecrawl` CLI](https://github.com/DoubleData/doublecrawl-cli) is installed and signed in, the skill
-  fetches with `doublecrawl fetch <url> --format markdown -o .doublecrawl/<name>.md` and reads the file, so a
-  large page is one billed request; otherwise it uses `fetch_page`. It reads pages as Markdown and asks for
-  the HTML when the task needs it.
-
-## Local development
-
-Point the plugin at another MCP server with `DOUBLECRAWL_MCP_URL`:
+**Gemini CLI**
 
 ```
-DOUBLECRAWL_MCP_URL=http://localhost:3100/mcp claude --plugin-dir plugins/doublecrawl
+gemini extensions install https://github.com/DoubleData/doublecrawl
 ```
+
+The extension adds the MCP tools. The skill and the commands are in the Claude Code and Cursor packages.
+
+**Cursor**: the plugin is in `plugins/doublecrawl` (`.cursor-plugin/plugin.json`).
+
+**Any other MCP client**: connect to `https://mcp.doublecrawl.com/mcp` (Streamable HTTP, OAuth).
+[Guides for each client](https://doublecrawl.com/#integrations).
+
+## Development
+
+- `scripts/check.sh` checks that the manifests agree (version, MCP address) and validates the Claude plugin. Raise the
+  version in all three manifests together.
+- To try another MCP server, change `url` in `plugins/doublecrawl/.mcp.json` locally and run
+  `claude --plugin-dir plugins/doublecrawl`. The address is fixed because the Claude directory accepts only a plain
+  https URL.
+
+MIT licensed.
