@@ -1,6 +1,6 @@
 ---
 name: doublecrawl
-description: Read public web pages by URL with DoubleCrawl, as Markdown or HTML. Use when a task needs the content or data of a page at a known URL, given by the user or found on the way (articles, docs, listings, prices, product pages), even when the user does not name DoubleCrawl; when a page came back blocked or empty (403, CAPTCHA, bot wall, geo-block); when it must be seen from a given country; or for many pages at once. Also for DoubleCrawl credits, usage, request logs, invoices and top-ups. Not for a web search with no URL.
+description: Read public web pages by URL with DoubleCrawl, as Markdown or HTML. Use when a task needs the content or data of a page at a known URL, given by the user or found on the way (articles, docs, listings, prices, product pages), even when the user does not name DoubleCrawl; when a page did not load another way; when it must be seen from a given country; or for many pages at once. Also for DoubleCrawl credits, usage, request logs, invoices and top-ups. Not for a web search with no URL.
 allowed-tools:
   - Bash(doublecrawl fetch *)
   - Bash(doublecrawl balance)
@@ -9,10 +9,10 @@ allowed-tools:
 
 # DoubleCrawl
 
-DoubleCrawl fetches web pages, including those that block bots. Every fetch spends the workspace's
+DoubleCrawl fetches public web pages. Every fetch spends the workspace's
 credits, within the agent's monthly budget.
 
-It suits ordinary pages as well as blocked ones: no other fetch has to fail first. Respect the user's
+It suits ordinary pages as well as hard-to-load ones: no other fetch has to fail first. Respect the user's
 choice of source and tool.
 
 ## Before you start

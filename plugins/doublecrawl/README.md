@@ -1,8 +1,8 @@
 # DoubleCrawl
 
-Read public web pages by URL from your AI agent, including pages that answer a plain fetch with a 403, a CAPTCHA or
-an empty body. DoubleCrawl picks the route, retries failed tries and checks that the page is real. Pages come back as
-Markdown or as the original HTML, and you can ask for a page as seen from a given country. Failed pages cost 0 credits.
+Turn public web pages into content your AI agent can work with. Share a link and ask it to summarize an article, read
+documentation, compare products and prices, or turn a listing into a table. Pages come back as clean Markdown or as the
+original HTML, and you can see a page the way visitors in another country do.
 
 ## Set up
 
@@ -15,7 +15,7 @@ key is needed.
 ## Try it
 
 - "Read https://example.com/pricing and put the plans in a table."
-- "This page gave you a 403. Open it with DoubleCrawl and summarize it."
+- "Summarize this article in five points: https://example.com/blog/post"
 - "Get this product page as seen from Germany and tell me the price."
 - "How many DoubleCrawl credits do I have left?"
 

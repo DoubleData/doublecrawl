@@ -8,7 +8,7 @@
     {
       "name": "doublecrawl",
       "source": "plugins/doublecrawl",
-      "description": "Fetch public web pages by URL as Markdown or HTML, including pages a plain fetch cannot open, and check DoubleCrawl credits and usage."
+      "description": "Turn public web pages into clean Markdown or HTML your agent can work with, and check your DoubleCrawl credits and usage."
     }
   ]
 }
