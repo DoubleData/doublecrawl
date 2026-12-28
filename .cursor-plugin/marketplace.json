@@ -1,0 +1,14 @@
+{
+  "name": "doublecrawl",
+  "owner": {
+    "name": "DoubleData",
+    "email": "contact@doublecrawl.com"
+  },
+  "plugins": [
+    {
+      "name": "doublecrawl",
+      "source": "plugins/doublecrawl",
+      "description": "Fetch public web pages by URL as Markdown or HTML, including pages a plain fetch cannot open, and check DoubleCrawl credits and usage."
+    }
+  ]
+}

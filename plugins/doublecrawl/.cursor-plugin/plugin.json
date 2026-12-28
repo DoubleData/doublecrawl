@@ -1,0 +1,28 @@
+{
+  "name": "doublecrawl",
+  "displayName": "DoubleCrawl",
+  "version": "0.3.0",
+  "description": "Fetch public web pages by URL as Markdown or HTML, including pages a plain fetch cannot open, and check DoubleCrawl credits and usage.",
+  "author": {
+    "name": "DoubleData",
+    "email": "contact@doublecrawl.com"
+  },
+  "homepage": "https://doublecrawl.com",
+  "repository": "https://github.com/DoubleData/doublecrawl",
+  "license": "MIT",
+  "keywords": [
+    "web-fetch",
+    "web-pages",
+    "markdown",
+    "web-data",
+    "mcp"
+  ],
+  "logo": "assets/logo.svg",
+  "skills": "./skills/",
+  "commands": "./commands/",
+  "mcpServers": {
+    "doublecrawl": {
+      "url": "https://mcp.doublecrawl.com/mcp"
+    }
+  }
+}
