@@ -21,8 +21,9 @@ choose the workspace and the agent's monthly budget.
 - `/doublecrawl:topup <credits> [reason]`: asks a person in the workspace to approve a top-up.
 - Skill `doublecrawl`: when and how to fetch pages, budgets and top-ups, what errors mean. When the
   [`doublecrawl` CLI](https://github.com/DoubleData/doublecrawl-cli) is installed and signed in, the skill
-  fetches with `doublecrawl fetch <url> -o .doublecrawl/<name>.html` and reads the file, so a large page
-  is one billed request; otherwise it uses `fetch_page`.
+  fetches with `doublecrawl fetch <url> --format markdown -o .doublecrawl/<name>.md` and reads the file, so a
+  large page is one billed request; otherwise it uses `fetch_page`. It reads pages as Markdown and asks for
+  the HTML when the task needs it.
 
 ## Local development
 

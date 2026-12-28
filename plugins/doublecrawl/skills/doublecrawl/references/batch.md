@@ -20,6 +20,8 @@ xargs -P 2 -n 1 sh -c '
   [ $c = 7 ] || echo "$1" >>.doublecrawl/batch/failed.txt' _ < urls.txt
 ```
 
+- To read the pages as Markdown, add `--format markdown` (and `--content main` to leave out menus and
+  footers) to the `doublecrawl fetch` line and change `.html` to `.md`.
 - `index.tsv` maps files to URLs: read only the files it lists (a missing page or a rejected request is
   saved too, but not listed). `log.txt` holds each page's status, outcome and size.
 - `restricted.txt` lists URLs on the DoubleCrawl restricted list (government sites, exit `11`): not

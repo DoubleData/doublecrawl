@@ -23,20 +23,34 @@ Run `doublecrawl balance` once per task: it shows the credits left and confirms 
 ## Fetch a page with the CLI
 
 ```sh
+# To read the page: Markdown, without menus and footers
+doublecrawl fetch 'https://www.example.com/product/1' --format markdown --content main -o .doublecrawl/example.com-product-1.md
+
+# For its HTML (attributes, scripts, embedded JSON, exact markup)
 doublecrawl fetch 'https://www.example.com/product/1' -o .doublecrawl/example.com-product-1.html
 ```
+
+- Use Markdown to read, HTML for data the reader does not see. Both cost the same; asking for the other
+  one later is a new, billed fetch.
+- `--content main` goes by the page's own markup and can cut something you need, such as the link to a
+  list's next page. For lists and navigation, or when something is missing, leave it out.
+- Asking for Markdown never fails a fetch: JSON, a PDF or a page that cannot be converted is saved as the
+  website sent it, and stderr says `not converted to Markdown` and why.
+- The Markdown starts with the page's title, description and image, and ends with its structured data
+  (JSON-LD, often the price and stock) in a `json` block, which can hold several JSON values in a row.
 
 - The whole page arrives in one billed request, however large. Only what you read enters your context.
 - `-o` creates the folder and prints one line on stderr: the website's HTTP status, the outcome
   (`delivered` means the page came back), the request id, the content type and the size.
-- Name files `<site>-<path>.html`. The first time, run `echo '*' > .doublecrawl/.gitignore` so saved
+- Name files `<site>-<path>.md` for Markdown, `.html` for HTML. The first time, run `echo '*' > .doublecrawl/.gitignore` so saved
   pages stay out of git.
-- Options: `--country` (`us`, `de`, `gb`, `es`, `pl`, `jp`) only when the user needs that country's view, `--session-id` to keep one exit IP across
+- Options: `--country` (`us`, `de`, `gb`, `es`, `pl`) only when the user needs that country's view, `--session-id` to keep one exit IP across
   calls, `-H 'Name: value'`, `-b 'name=value'` for cookies, `-d` for a POST body, `-i` to save the status
   line and headers too, `--json` to save status, headers and body as one JSON object. Run
   `doublecrawl fetch --help` for the rest.
-- `unknown shorthand flag: 'o'`: the CLI predates `-o`. Use `fetch_page` and show the user the upgrade
-  command that `doublecrawl update` prints.
+- `unknown flag: --format`: the CLI predates Markdown. Fetch without `--format` and `--content`, and show
+  the user the upgrade command that `doublecrawl update` prints.
+- `unknown shorthand flag: 'o'`: the CLI predates `-o`. Use `fetch_page` and show the same command.
 
 ## Read the saved page
 
@@ -89,9 +103,11 @@ The script, its limits and the second pass are in [references/batch.md](referenc
 
 Call `fetch_page` with `url` (http or https). Optional: `method` (`GET` or `POST`), `headers`
 (not `Authorization`, `Host` or `Cookie`), `cookies` (`name=value` pairs split by `;`), `country`,
-`session_id` and `format`.
+`session_id`, `format` and `content`.
 
-- Use `format: "text"` when you only need to read the page; the default `raw` keeps the HTML.
+- Use `format: "markdown"` to read a page, with `content: "main"` to leave out menus, header, footer and
+  asides; the default `raw` keeps the HTML. The answer's `format` is `raw`, with `formatReason`, when the
+  page could not be converted.
 - In Claude the whole page comes in one answer; a long one may be saved to a file: read that file.
   A PDF, image or other file up to 11.5 MB comes as an embedded file; for a larger one use the CLI.
 - If `nextOffset` is not null (other clients, or a very large page), call again with the same
