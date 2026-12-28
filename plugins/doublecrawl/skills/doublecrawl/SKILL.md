@@ -44,7 +44,7 @@ doublecrawl fetch 'https://www.example.com/product/1' -o .doublecrawl/example.co
   (`delivered` means the page came back), the request id, the content type and the size.
 - Name files `<site>-<path>.md` for Markdown, `.html` for HTML. The first time, run `echo '*' > .doublecrawl/.gitignore` so saved
   pages stay out of git.
-- Options: `--country` (`us`, `de`, `gb`, `es`, `pl`, `jp`) only when the user needs that country's view, `--session-id` to keep one exit IP across
+- Options: `--country` (`us`, `de`, `gb`, `es`, `pl`) only when the user needs that country's view, `--session-id` to keep one exit IP across
   calls, `-H 'Name: value'`, `-b 'name=value'` for cookies, `-d` for a POST body, `-i` to save the status
   line and headers too, `--json` to save status, headers and body as one JSON object. Run
   `doublecrawl fetch --help` for the rest.
