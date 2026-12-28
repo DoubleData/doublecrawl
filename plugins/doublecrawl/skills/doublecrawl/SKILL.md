@@ -105,9 +105,9 @@ Call `fetch_page` with `url` (http or https). Optional: `method` (`GET` or `POST
 (not `Authorization`, `Host` or `Cookie`), `cookies` (`name=value` pairs split by `;`), `country`,
 `session_id`, `format` and `content`.
 
-- Use `format: "markdown"` to read a page, with `content: "main"` to leave out menus, header, footer and
-  asides; the default `raw` keeps the HTML. The answer's `format` is `raw`, with `formatReason`, when the
-  page could not be converted.
+- The page comes as Markdown by default (the CLI needs `--format markdown` for that). Add
+  `content: "main"` to leave out menus, header, footer and asides, and use `format: "raw"` only when you
+  need the HTML. The answer's `format` is `raw`, with `formatReason`, when the page could not be converted.
 - In Claude the whole page comes in one answer; a long one may be saved to a file: read that file.
   A PDF, image or other file up to 11.5 MB comes as an embedded file; for a larger one use the CLI.
 - If `nextOffset` is not null (other clients, or a very large page), call again with the same
