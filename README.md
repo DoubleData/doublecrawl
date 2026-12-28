@@ -21,6 +21,8 @@ the agent's monthly budget.
 gemini extensions install https://github.com/DoubleData/doublecrawl
 ```
 
+The extension adds the MCP tools. The skill and the commands are in the Claude Code and Cursor packages.
+
 **Cursor**: the plugin is in `plugins/doublecrawl` (`.cursor-plugin/plugin.json`).
 
 **Any other MCP client**: connect to `https://mcp.doublecrawl.com/mcp` (Streamable HTTP, OAuth).
