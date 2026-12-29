@@ -1,5 +1,5 @@
 ---
-description: Ask a person to approve more DoubleCrawl credits
+description: Buy more DoubleCrawl credits, with a person's approval unless the workspace allows small top-ups
 argument-hint: <credits> [reason]
 ---
 

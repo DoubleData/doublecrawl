@@ -1,6 +1,6 @@
 {
   "name": "doublecrawl",
-  "version": "0.3.1",
+  "version": "0.3.2",
   "description": "Turn public web pages into clean Markdown or HTML your agent can work with, and check your DoubleCrawl credits and usage.",
   "mcpServers": {
     "doublecrawl": {

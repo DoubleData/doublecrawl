@@ -4,6 +4,9 @@ Turn public web pages into content your AI agent can work with. Share a link and
 documentation, compare products and prices, or turn a listing into a table. Pages come back as clean Markdown or as the
 original HTML, and you can see a page the way visitors in another country do.
 
+DoubleCrawl picks the route, exit address and browser identity for each request and retries failed tries. Failed pages
+cost 0 credits.
+
 ## Set up
 
 In Claude Code: `/plugin install doublecrawl --marketplace DoubleData/doublecrawl`.
@@ -22,10 +25,15 @@ key is needed.
 ## What is in it
 
 - MCP server `https://mcp.doublecrawl.com/mcp` with these tools: `fetch_page`, `send_post_request`, `get_balance`,
-  `get_usage`, `list_requests`, `list_invoices`, `request_top_up` and `get_top_up_status`.
+  `get_usage`, `list_requests`, `list_invoices`, `request_top_up` and `get_top_up_status`. Two of them can do more than
+  read:
+  - `send_post_request` sends a POST to a website, for example a search form. It can submit data or change something
+    there, so the agent uses it only for a request you asked for.
+  - `request_top_up` buys DoubleCrawl credits for your workspace. A person approves the purchase, unless the workspace's
+    owner allowed small ones automatically.
 - Skill `doublecrawl`: how to fetch and save pages, what each result means, credits and budgets. With the optional
   [`doublecrawl` CLI](https://github.com/DoubleData/doublecrawl-cli) it saves pages to files.
-- Commands `balance` (credits left) and `topup` (ask a person to approve more credits).
+- Commands `balance` (credits left) and `topup` (buy more credits, on the same terms).
 
 ## Data and cost
 

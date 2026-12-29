@@ -1,7 +1,7 @@
 # DoubleCrawl plugins
 
-[DoubleCrawl](https://doublecrawl.com) for AI agents: read public web pages by URL, including pages a plain fetch
-can't open. One repository, one plugin ([what it does](plugins/doublecrawl/README.md)), three packages.
+[DoubleCrawl](https://doublecrawl.com) for AI agents: turn public web pages into clean Markdown or HTML.
+One repository, one plugin ([what it does](plugins/doublecrawl/README.md)), three packages.
 
 ## Install
 
