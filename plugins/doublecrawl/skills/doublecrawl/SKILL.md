@@ -1,6 +1,6 @@
 ---
 name: doublecrawl
-description: Read public web pages by URL with DoubleCrawl, as Markdown or HTML. Use when a task needs the content or data of a page at a known URL, given by the user or found on the way (articles, docs, listings, prices, product pages), even when the user does not name DoubleCrawl; when a page came back blocked or empty (403, CAPTCHA, bot wall, geo-block); when it must be seen from a given country; or for many pages at once. Also for DoubleCrawl credits, usage, request logs, invoices and top-ups. Not for a web search with no URL.
+description: Read public web pages by URL with DoubleCrawl, as Markdown or HTML. Use when a task needs the content or data of a page at a known URL, given by the user or found on the way (articles, docs, listings, prices, product pages), even when the user does not name DoubleCrawl; when a page did not load or came back empty; when it must be seen from a given country; or for many pages at once. Also for DoubleCrawl credits, usage, request logs, invoices and top-ups. Not for a web search with no URL.
 allowed-tools:
   - Bash(doublecrawl fetch *)
   - Bash(doublecrawl balance)
@@ -9,10 +9,10 @@ allowed-tools:
 
 # DoubleCrawl
 
-DoubleCrawl fetches web pages, including those that block bots. Every fetch spends the workspace's
-credits, within the agent's monthly budget.
+DoubleCrawl fetches public web pages: it picks the route, exit address and browser identity and
+retries failed tries. Every fetch spends the workspace's credits, within the agent's monthly budget.
 
-It suits ordinary pages as well as blocked ones: no other fetch has to fail first. Respect the user's
+It suits any public page: no other fetch has to fail first. Respect the user's
 choice of source and tool.
 
 ## Before you start
@@ -60,17 +60,17 @@ doublecrawl fetch 'https://www.example.com/product/1' -o .doublecrawl/example.co
 - Check `.doublecrawl/` before fetching a URL again: a saved page costs nothing to read twice.
 - Start with `wc -c`, then `grep -n`, `sed -n` or `head`. Many pages are minified into a few very
   long lines: look at matches with `grep -o '.\{0,200\}price.\{0,200\}'` rather than printing whole lines.
-- A CAPTCHA, a "verify you are human" page or an empty body is a block, even when the outcome says
-  `delivered`: handle it as a failed fetch.
+- An empty body or a verification page in place of the content is not the page, even when the outcome
+  says `delivered`: handle it as a failed fetch.
 
 ## When a fetch fails
 
 A failed fetch is not a verdict on the site.
 
 - After `refused` or `unreached` (exit `9`, not billed), fetch once more later, never before the
-  retry-after the message gives: DoubleCrawl has already retried from fresh addresses.
-- A CAPTCHA, block or empty page marked `delivered` may be fetched once more, but that fetch is billed
-  again.
+  retry-after the message gives: DoubleCrawl has already retried.
+- An answer marked `delivered` with an empty body may be fetched once more, but that fetch is billed
+  again. Do not repeat one that holds a verification page: tell the user.
 - If it fails again, tell the user, or read the page another way. Other pages of the site may still work.
 - If 3 different URLs of one site fail despite the retry, stop fetching that site with DoubleCrawl.
 - Do not retry a missing page, a `request_error`, a restricted domain (exit `11`), sign-in, budget or

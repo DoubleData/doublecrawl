@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# The three manifests must agree; the texts must not rank DoubleCrawl against other tools (directory rules).
+# The three manifests must agree; the texts must not rank DoubleCrawl against other tools or promise anything about blocks (directory rules).
 set -euo pipefail
 cd "$(dirname "$0")/.."
 python3 - <<'PY'
@@ -14,7 +14,7 @@ assert urls == {'https://mcp.doublecrawl.com/mcp'}, urls
 for p in ('.claude-plugin/marketplace.json', '.cursor-plugin/marketplace.json'):
     load(p)
 text = open(P + 'skills/doublecrawl/SKILL.md').read() + open(P + 'README.md').read()
-bad = re.search(r'default tool|first choice|use it first|starts with DoubleCrawl', text, re.I)
+bad = re.search(r'default tool|first choice|use it first|starts with DoubleCrawl|captcha|block bots|bot wall', text, re.I)
 assert not bad, bad
 print('manifests ok', claude['version'])
 PY
