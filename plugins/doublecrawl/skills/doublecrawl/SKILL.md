@@ -85,7 +85,7 @@ A failed fetch is not a verdict on the site.
 | `0` | Saved | Read the file |
 | `7` | The page does not exist (saved, billed) | Do not retry |
 | `8` | The website rejected the request as sent | Correct the URL, method, headers or body; do not retry as is |
-| `9` | The page did not arrive (`refused`, `unreached`; not billed, nothing saved) | Retry once later, not before its retry-after |
+| `9` | The page did not arrive (`refused`, `unreached`; not billed, unless `--country` was set and the site answered; nothing saved) | Retry once later, not before its retry-after |
 | `4` / `5` | Out of credits / the agent's budget is used up | See Credits and top-ups |
 | `6` | Requests are suspended | Show the message; a person must act |
 | `10` | Too many requests at once for the workspace or key (not billed, nothing saved) | Run fewer at once (`doublecrawl keys list` shows the limit); retry after its retry-after |
